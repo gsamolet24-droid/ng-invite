@@ -175,8 +175,6 @@
   .send { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 600 .92rem/1 var(--body);
     padding: 12px 18px; border-radius: 999px; color: #fff; border: 0; cursor: pointer; }
   .send-wa { background: #1f9d55; }
-  .send-tg { background: #2a8bd1; }
-  .send-copy { background: var(--ink); }
   .status { margin: 10px 0 0; font-size: .85rem; color: var(--ink-soft); min-height: 1.2em; }
   .signoff { margin: 32px 0 0; text-align: center; font-family: var(--script); font-size: 1.6rem; color: var(--gold-deep); }
 
@@ -256,9 +254,7 @@
         <p class="answer-title" id="answer-title"></p>
         <p class="answer-sub" id="answer-sub"></p>
         <div class="send-row">
-          <a class="send send-wa" id="send-wa" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="send send-tg" id="send-tg" target="_blank" rel="noopener">Telegram</a>
-          <button class="send send-copy" id="send-copy" type="button">Скопировать ответ</button>
+          <a class="send send-wa" id="send-wa" target="_blank" rel="noopener">Отправить ответ в WhatsApp</a>
         </div>
         <p class="status" id="status" role="status"></p>
       </div>
@@ -465,14 +461,8 @@ function showCard(slug) {
       ? `Спасибо за приглашение! Могу прийти на ${EVENT}. — ${c.name}`
       : `Спасибо за приглашение! К сожалению, не смогу прийти на ${EVENT}. — ${c.name}`;
     document.getElementById("answer-title").textContent = yes ? "Ура! Ждём Вас 19 декабря ✨" : "Жаль! Будем скучать без Вас";
-    document.getElementById("answer-sub").textContent = "Нажмите, чтобы отправить ответ организаторам сообщением:";
+    document.getElementById("answer-sub").textContent = "Нажмите кнопку, чтобы отправить ответ организаторам в WhatsApp:";
     document.getElementById("send-wa").href = "https://wa.me/77002010010?text=" + encodeURIComponent(text);
-    document.getElementById("send-tg").href = "https://t.me/share/url?url=" + encodeURIComponent(" ") + "&text=" + encodeURIComponent(text);
-    document.getElementById("send-copy").onclick = async () => {
-      const st = document.getElementById("status");
-      try { await navigator.clipboard.writeText(text); st.textContent = "Скопировано — вставьте в сообщение организаторам."; }
-      catch { st.textContent = text; }
-    };
     document.getElementById("status").textContent = "";
     answerBox.hidden = false;
   };

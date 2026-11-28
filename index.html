@@ -262,7 +262,7 @@
         <p class="status" id="status" role="status"></p>
       </div>
     </section>
-    <p class="signoff">С теплом и благодарностью — Ваша команда</p>
+    <p class="signoff" id="signoff">С теплом и благодарностью — Ваша команда</p>
     <p class="credit">Музыка: «Jingle Bells» (90bpm), Kevin MacLeod (incompetech.com), лицензия <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p>
   </article>
 </template>
@@ -305,9 +305,20 @@ const COACHES = {
       "От всей души приглашаем Вас на наш новогодний корпоратив, который состоится 19 декабря.",
       "Будем очень рады разделить с Вами этот тёплый вечер в кругу нашей большой спортивной семьи!"
     ]
+  },
+  sergey: {
+    name: "Сергей Васильевич", greeting: "Дорогой наш Сергей Васильевич!",
+    signoff: "Ваша команда SvTeam ❤️",
+    paragraphs: [
+      "Вы — настоящая глыба опыта, мудрости, заботы и человеческого тепла. Рядом с Вами всегда спокойно и уверенно, потому что мы знаем, что за нами стоит человек, который верит в нас, даже когда мы сами начинаем в себе сомневаться.",
+      "Удивительно, как в Вашем большом сердце находится место для каждого спортсмена, независимо от его уровня, амбиций и результатов. Для каждого у Вас есть нужные слова, поддержка, терпение и внимание.",
+      "Спасибо Вам за то, что Вы не просто учите нас быть сильнее, быстрее и выносливее, а создаёте вокруг себя пространство, в котором хочется расти, преодолевать себя и становиться лучше. За то, что объединяете таких разных людей в одну большую команду.",
+      "Нам очень хочется, чтобы в этот новогодний вечер Вы были рядом с нами. Чтобы хотя бы на один вечер мы поменялись ролями и смогли окружить Вас той заботой и теплом, которыми Вы так щедро делитесь с нами весь год.",
+      "С большой любовью, уважением и благодарностью приглашаем Вас на наш новогодний вечер 19 декабря."
+    ]
   }
 };
-const DATIVE = { vasilina: "Для Василины", erasyl: "Для Ерасыла", murat: "Для Мурата", nadya: "Для Нади" };
+const DATIVE = { vasilina: "Для Василины", erasyl: "Для Ерасыла", murat: "Для Мурата", nadya: "Для Нади", sergey: "Для Сергея Васильевича" };
 const EVENT = "новогодний корпоратив 19 декабря в 19:00 (Pingwin Premium Karaoke, Калдаякова, 11)";
 
 const page = document.getElementById("page");
@@ -433,6 +444,7 @@ function showEnvelope(slug) {
 function showCard(slug) {
   const c = COACHES[slug];
   page.replaceChildren(document.getElementById("tpl-card").content.cloneNode(true));
+  if (c.signoff) document.getElementById("signoff").textContent = c.signoff;
   scrollTo({ top: 0 });
   document.getElementById("greeting").textContent = c.greeting;
   const letter = document.getElementById("letter");
@@ -453,7 +465,7 @@ function showCard(slug) {
       : `Спасибо за приглашение! К сожалению, не смогу прийти на ${EVENT}. — ${c.name}`;
     document.getElementById("answer-title").textContent = yes ? "Ура! Ждём Вас 19 декабря ✨" : "Жаль! Будем скучать без Вас";
     document.getElementById("answer-sub").textContent = "Нажмите, чтобы отправить ответ организаторам сообщением:";
-    document.getElementById("send-wa").href = "https://wa.me/77015555374?text=" + encodeURIComponent(text);
+    document.getElementById("send-wa").href = "https://wa.me/77002010010?text=" + encodeURIComponent(text);
     document.getElementById("send-tg").href = "https://t.me/share/url?url=" + encodeURIComponent(" ") + "&text=" + encodeURIComponent(text);
     document.getElementById("send-copy").onclick = async () => {
       const st = document.getElementById("status");
